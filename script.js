@@ -1,5 +1,3 @@
-
-
 function startGame() {
 
     alert('Welcome to the game!🌸');
@@ -34,21 +32,27 @@ function opengift() {
 
 let titleText = "I have something to tell you..... "
 let titleIndex = 0;
-let messageText = [
-    "Heyy...",
-    "I don't really know how to start this, but I want you to know something",
+let pages = [
+    `Heyy...
+    I don't really know how to start this ,
+    but I want you to know something.`,
     
-    "Ever since I ever met you, you have become someone special to me",
-    "Your smile, your laugh your kindness and the little thing you do make my day become more beautiful",
+    `Ever since I ever met you, 
+    you have become someone special to me.`,
 
-    "I don't expect anything from you.",
-    "I just wanted to be honest about how I feel",
+    `Your smile...
+    your laugh...
+    your kindness and the little thing you do 
+    make my day become more beautiful.`,
 
-    "Thank you for being someone who made my days a little brighter",
+    `I don't expect anything from you.
+    I just wanted to be honest about how I feel`,
 
-    "mdakdak...",
+    `Thank you for being someone who made my days a little brighter.`,
+
+    `mdakdak...`,
 ];
-let messageIndex = 0;
+let currentPage = 0;
 let charIndex = 0;
 
 function typeWriter() {
@@ -57,27 +61,23 @@ function typeWriter() {
         titleIndex++;
         setTimeout(typeWriter, 70);
     }else{
+        document.querySelector(".page-button").classList.add("show");
+        updateButtons();
         typeMessage();
     }
 }
 
-function typeMessage(index){
+function typeMessage(){
     let message = document.getElementById("message");
-    if(charIndex < messageText[messageIndex].length){
+    if(charIndex < pages[currentPage].length){
         message.innerHTML += 
-        messageText[messageIndex].charAt(charIndex);
+        pages[currentPage].charAt(charIndex);
         charIndex++;
         setTimeout(typeMessage,70);
-        
-    }else{
-        setTimeout(()=>{
-            message.innerHTML += "<br><br>";
-            messageIndex++;
-            charIndex = 0;
-            if(messageIndex < messageText.length){
-                typeMessage();
-            }
-        },2000)
+    }
+    else{
+        document.querySelector(".page-button").classList.add("show");
+        updateButtons();
     }
 }
 
@@ -117,32 +117,6 @@ for(let i =0; i<80; i++){
 
 let giftTap = 0;
 
-function tapGift(){
-    giftTap++;
-    document.getElementById("tapText").innerHTML =
-    messages[giftTap -1];
-
-    let gift = document.querySelector('.gift-box');
-
-    gift.classList.remove("shake");
-    void gift.offsetWidth;
-    gift.classList.add("shake");
-
-    if(giftTap >=4){     
-
-        gift.classList.add("gift-open");
-        gift.innerHTML = "💥"
-                
-                
-        setTimeout(()=>{
-            document.getElementById('letter').style.display='block'
-            gift.style.display = "none";
-
-
-        },500)
-    }
-}
-
 let messages = [
     "hmmmm... i wonder what inside🤔..",
     "Hey! be gentle...",
@@ -157,7 +131,7 @@ function tapGift() {
 
     giftTap++;
 
-        if (giftTap <=4){
+    if (giftTap <=4){
         document.getElementById("tapText").innerHTML = messages[giftTap - 1];
     }
 
@@ -179,15 +153,14 @@ function tapGift() {
             document.querySelector(".intro")
             .classList.add("hide");
 
-
-
-
         }, 1000)
     }
 }
 function openLetter(){
     let envelope = document.querySelector(".envelope");
     let paper = document.querySelector(".paper");
+
+    document.querySelector(".page-button").classList.remove("show");
 
     envelope.style.overflow="visible";
 
@@ -211,6 +184,7 @@ function openLetter(){
         },3000);
         setTimeout(()=>{
             typeWriter();
+            updateButtons();
         },3000);
     },2200);
 
@@ -231,4 +205,177 @@ function typeTitle(){
         typeWriter(); 
     }
 
+}
+function nextPage(){
+    if(currentPage < pages.length-1){
+        currentPage++;
+        charIndex  = 0;
+        document.getElementById("message").innerHTML="";
+        typeMessage();
+        updateButtons();
+    }
+    
+}
+function previousPage(){ 
+    if(currentPage > 0){
+        currentPage--;
+        charIndex = 0;
+        document.getElementById("message").innerHTML="";
+        typeMessage();
+        updateButtons();
+    }
+}
+function updateButtons(){
+    let prev = document.getElementById("prevBtn");
+    let next = document.getElementById("nextBtn");
+
+    let answer = document.getElementById("answerButtons");
+
+    prev.style.display = "none";
+    next.style.display = "none";
+    answer.classList.remove("show");
+
+    if(currentPage===0){
+        next.style.display = "block";
+    }
+    else if(currentPage > 0 && currentPage < pages.length -1){
+        prev.style.display = "block"
+        next.style.display = "block"
+    }
+    else if(currentPage === pages.length -1){
+        prev.style.display = "block";
+        answer.classList.add("show");
+    }
+
+}
+function answerYes(){
+    document.getElementById("answerButtons").classList.add("hide");
+    document.querySelector(".paper").classList.add("fade-out");
+    
+    setTimeout(()=>{
+        document.querySelector(".paper").style.display="none";
+    },1500);
+    setTimeout(()=>{
+        document.getElementById("answerButtons").style.display = "none";
+    },600);
+    document.querySelector(".paper").classList.add("love");
+    document.body.classList.add("love");
+    for(let i=0;i<150;i++){
+        setTimeout(createFlowers,i*40)
+    }
+
+    for(let i=0;i<200;i++){
+        setTimeout(createPetal,i*50);
+    }
+    
+    document.querySelector(".sakura-tree").classList.add("show");
+
+    let ending=document.getElementById("endingMessage");
+
+    setTimeout(()=>{
+
+        ending.innerHTML=`
+
+    <h1>❤️</h1>
+
+    <h2>You said YES...</h2>
+
+    <p>
+    You just made me
+    the happiest person today.
+    </p>
+
+    <p>
+    Thank you...
+    I promise I'll treasure
+    this moment forever.
+    </p>
+
+    `;
+
+        ending.classList.add("show");
+
+    },1600);
+
+    setInterval(loveFirework,1500);
+
+}
+function answerNo(){
+
+    document.getElementById("answerButtons")
+    .classList.add("hide");
+    document.querySelector(".paper").classList.add("fade-out");
+
+    setTimeout(()=>{
+        document.querySelector(".paper").style.display="none";
+    },1500);
+    setTimeout(()=>{
+        document.getElementById("answerButtons").style.display = "none";
+    },600);
+
+    let ending = document.getElementById("endingMessage");
+
+
+    ending.innerHTML = `
+
+    <h1>🥺</h1>
+
+    <h2>Are you sure?</h2>
+
+    <p>
+    It's okay...
+    Thank you for being honest with me.
+    </p>
+
+    `;
+
+
+    ending.classList.add("show");
+
+
+}
+
+function createPetal(){
+    let petal=document.createElement("div");
+    petal.innerHTML="🌸";
+    petal.className="petal";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=
+        (4+Math.random()*5)+"s";
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{
+        petal.remove();
+    },8000)
+}function loveFirework(){
+
+    let x = Math.random()*80+10;
+    let y = Math.random()*60+10;
+
+    for(let i=0;i<12;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.className="fire-heart";
+
+        heart.style.left=x+"%";
+        heart.style.top=y+"%";
+
+        heart.style.setProperty(
+        "--x",
+        (Math.random()*200-100)+"px"
+        );
+
+        heart.style.setProperty(
+        "--y",
+        (Math.random()*200-100)+"px"
+        );
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+
+            heart.remove();
+
+        },1500);
+    }
 }

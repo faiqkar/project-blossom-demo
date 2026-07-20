@@ -490,7 +490,7 @@ button{
     left: 50%;
     width: 250px;
     height: 350px;
-    background: white;
+    background: #ffc5d1;
     color:#333;
     padding: 20px;
     box-sizing: border-box;
@@ -529,22 +529,22 @@ button{
    
 }
 .paper.expand{
-    width: 4000px;
-    height: 4000px;
+    width: 600px;
+    height: 400px;
     bottom: -80px;
     transform: 
         translateX(-50%)
-        translateY(45%)
-        scale(0.10);
+        translateY(5%)
+        scale(1);
     transition:
         width 0.8s ease,
         height 0.8s ease,
         transform 0.8s ease;
-    background: white;
+    background: #ffc5d1;
    
 }
 .paper-title{
-    font-size: 28px;
+    font-size: 50px;
     font-family: "Times New Roman", serif;
     font-style: italic;
     color: #555;
@@ -552,13 +552,256 @@ button{
     margin-bottom: 20px;
     text-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
+
 .envelope.open .flap{
     transform: rotateX(180deg);
 
 }
-
 .envelope.hide{
     opacity: 0;
     transform: scale(0.5);
     transition: 1s;
+}
+
+#message{
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.page-button{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 10px;
+    transition: opacity 0.5s ease;
+}
+.page-button.show{
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.answer-button{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    gap: 20px;
+}
+.answer-button.show{
+    display:flex;
+}
+.answer-button button{
+    padding:10px 25px;
+    border:none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 3s;
+}
+.answer-button button:hover{
+    transform: scale(1.08);
+}
+.answer-button.hide{
+    opacity:0;
+    transform:translateX(-50%) scale(.7);
+    transition:.6s;
+    pointer-events:none;
+}
+
+.ending-message{
+    position:fixed;
+    top:50%;
+    left: 50%;
+    transform: 
+        translate(-50%,-50%)
+        scale(0);
+    text-align: center;
+    opacity: 0;
+    z-index: 10;
+    width: 80%;
+    transition: 1s;
+    font-size: 30px;
+    color: #ff4f8b;
+    font-family: "Time New Roman", serif;
+}
+.ending-message.show{
+    opacity: 1;
+    transform: 
+        translate(-50%,-50%) 
+        scale(1);
+}
+.ending-message h1{
+    font-size:100px;
+    margin:0;
+}
+.ending-message h2{
+    font-size:35px;
+    font-family:"Times New Roman", serif;
+    margin:20px 0;
+}
+.ending-message p{
+    font-size:15px;
+    line-height:1.6;
+}
+.ending-message.no h1{
+    animation:sadBounce 1s infinite;
+}
+@keyframes sadBounce{
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+.paper.love{
+    box-shadow:
+        0 0 50px rgba(255,120,180,.6);
+    transition:1s;
+}
+body.love{
+    transition:2s;
+    background:
+        linear-gradient(135deg,#ffd1e3,#fff0f7);
+    
+
+}
+.heart{
+    position:fixed;
+    bottom:-40px;
+    animation:heartFly linear forwards;
+    pointer-events:none;
+    z-index:999;
+}
+
+@keyframes heartFly{
+
+    from{
+        transform:
+        translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+        opacity:0;
+    }
+}
+.paper.fade-out{
+    animation:paperFade 1.5s forwards;
+}
+
+@keyframes paperFade{
+
+    from{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+    to{
+        opacity:0;
+        transform:translate(-50%,-50%) scale(.9);
+    }
+}
+.paper.finish{
+
+    animation:finishLetter 2s forwards;
+
+}
+
+@keyframes finishLetter{
+
+    0%{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:
+        translate(-50%,-250%)
+        scale(.8)
+        rotate(-6deg);
+    }
+
+}
+
+.petal{
+    position: fixed;
+    top: -30px;
+    animation: fall linear forwards;
+
+}
+@keyframes fall {
+    to{
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+        opacity: 0;
+    }
+    
+}
+
+.fire-heart{
+    position:fixed;
+    font-size:25px;
+    animation:explodeHeart 1.5s forwards;
+}
+
+@keyframes explodeHeart{
+
+    from{
+        transform:
+         translate(0,0)
+         scale(1);
+        opacity:1;
+    }
+
+    to{
+        transform:
+         translate(var(--x),var(--y))
+            scale(0);
+        opacity:0;
+    }
+}.sakura-tree{
+    position:fixed;
+    right:-90px;
+    bottom:0;
+    width:800px;
+    opacity:0;
+    transform:scale(0);
+    transform-origin:bottom right;
+    z-index:1;
+
+}
+.sakura-tree.show{
+    animation:growTree 3s ease-out forwards;
+
+}
+.sakura-tree img{
+    width:60%;
+    display:block;
+
+}
+
+@keyframes growTree{
+
+    0%{
+        transform:scale(0);
+        opacity:0;
+    }
+    60%{
+        opacity:1;
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
 }
