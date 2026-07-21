@@ -1,0 +1,866 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #101522;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* INPUT NAMA */
+input[type="text"] {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #ff85b3;
+    background: #1a1f2c;
+    color: white;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 10px #ffb6c1;
+    border-color: #ffb6c1;
+}
+
+#letter {
+    display: none;
+    font-size: 29px;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+/* KELOPAK BUNGA GUGUR KESELURUHAN */
+.flower {
+    position: fixed;
+    top: -50%;
+    left: 0;
+    z-index: 9999;
+    animation-name: fall;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100%) translateX(0px) rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+    }
+    40% {
+        transform: translateY(40vh) translateX(-40px) rotate(120deg);
+    }
+    75% {
+        transform: translateY(70vh) translateX(-30px) rotate(240deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(110vh) translateX(-20px) rotate(360deg);
+    }
+}
+
+.flower img {
+    width: 100%;
+    height: auto;
+}
+
+/* BINTANG MALAM */
+.star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: twinkle 2s infinite ease-in-out;
+    box-shadow: 0 0 10px white, 0 0 20px white;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+    100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+}
+
+/* BULAN GLOWING */
+.moon {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    width: 90px;
+    height: 90px;
+    background: #fff8dc;
+    border-radius: 50%;
+    box-shadow:
+        0 0 20px #fff8dc,
+        0 0 40px #fff8dc,
+        0 0 80px #fff8dc;
+    z-index: 999;
+    animation: moonGlow 3s infinite ease-in-out;
+}
+
+@keyframes moonGlow {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* KOTAK HADIAH */
+.gift-box {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    cursor: pointer;
+    margin: 40px auto;
+    perspective: 1000px;
+}
+
+.box {
+    position: absolute;
+    bottom: 0px;
+    width: 180px;
+    height: 130px;
+    background: #ff6fa5;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.lid {
+    position: absolute;
+    top: 35px;
+    width: 190px;
+    height: 40px;
+    left: -5px;
+    background: #ff85b3;
+    border-radius: 12px;
+    z-index: 5;
+    transition: 1s;
+    transform-origin: bottom center;
+}
+
+.lid:after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: #ffd166;
+}
+
+.ribbon-body {
+    position: absolute;
+    left: 80px;
+    width: 20px;
+    height: 100%;
+    background: #FF0000;
+}
+
+.ribbon-horizontal {
+    position: absolute;
+    top: 12px;
+    width: 100%;
+    height: 16px;
+    background: #FF0000;
+}
+
+.ribbon-vertical {
+    position: absolute;
+    left: 85px;
+    width: 20px;    
+    height: 40px;
+    background: #FF0000;
+}
+
+.bow {
+    position: absolute;
+    top: -18px;
+    left: 70px;
+    width: 50px;
+    height: 50px;
+}
+
+.bow::before,
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border: 8px solid #d81b60;
+    border-radius: 50%;
+}
+
+.bow::before { left: 0; }
+.bow::after { right: 0; }
+
+.light {
+    position: absolute;
+    left: 50%;
+    top: 65px;
+    width: 30px;
+    height: 30px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #fff9c4;
+    opacity: 0;
+    filter: blur(25px);
+    transition: 1s;
+    background: radial-gradient(circle, #ffffff, #ffe082, #ffb6c1, transparent);
+}
+
+.gift-box.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-18deg); }
+    50% { transform: rotate(8deg); }
+    75% { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.gift-open {
+    animation: openGift 2.5s forwards;
+}
+
+@keyframes openlid {
+    0% { transform: rotateX(0deg); top: -36px; }
+    50% { transform: rotateX(-90deg) translateZ(16px); top:-60px }
+    100% { transform: rotateX(-160deg) translateZ(30px); top: -100px; opacity: 0.8; }
+}     
+
+.gift-box.open .lid {
+    transform: translateY(-45px) rotate(-60deg) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
+
+.gift-box.hide {
+    opacity: 0;
+    transform: scale(0);
+    transition: 1s;
+}
+
+.gift-box.open .light {
+    opacity: 1;
+    transform: translateX(-50%) scale(8);
+    animation: glow 1.2s forwards, pulse 2s infinite;
+}
+
+@keyframes glow {
+    0% { opacity: 0; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(10); }
+    100% { opacity: 0.7; transform: translateX(-50%) scale(8); }
+}
+/* =========================================
+   KAWASAN SURAT (LETTER POP) - FIXED CENTER
+   ========================================= */
+
+/* CONTAINER UTAMA (Kunci saiz & posisi tepat kat tengah skrin) */
+.letter-pop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 150px;
+    z-index: 999; 
+    pointer-events: none;
+    opacity: 0;
+    /* JANGAN GUNA FLEXBOX SUPAYA KERTAS & SAMPUL SIK TERPAKU KIRI KANAN */
+}
+
+.letter-pop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+.gift-box.open .letter-pop {
+    animation: letterUp 1.5s forwards;
+}
+
+@keyframes letterUp {
+    0% { opacity: 0; transform: translateX(-50%) translateY(40px) scale(0.3); filter: drop-shadow(0 0 5px white); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(-80px) scale(1.2); filter: drop-shadow(0 0 25px pink); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(-120px) scale(1); filter: drop-shadow(0 0 5px white); }
+}
+
+/* TEKS AMARAN SURAT NO JUMPSCARE */
+.hint-text {
+    font-size: 16px;
+    color: #ffb6c1;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    position: absolute;
+    top: -50px;
+    width: 100%;
+    left: 0;
+    animation: pulse 2s infinite;
+}
+
+#letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+#letter.show {
+    display: block;
+    opacity: 1;
+    transform: translate(-50%, 50%) scale(1);
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.intro.hide {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: 1s;
+    pointer-events: none;
+}
+/* SAMPUL SURAT (Kekal bertapa kat tengah) */
+.envelope {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 150px;
+    background: #ffb6c1;
+    border-radius: 10px;
+    perspective: 1000px;
+    z-index: 2; /* Duduk di belakang kertas */
+    cursor: pointer;
+    transition: opacity 1.2s ease;
+}
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff85b3;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    z-index: 5;
+    transform-origin: top;
+    transition: transform 1s; 
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* Sampul ghaib/fade out di belakang tanpa melompat */
+.envelope.hide {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+}
+/* KERTAS ISI SURAT (Bertindih Tepat Atas Sampul) */
+.paper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    max-width: 400px;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 250px;
+    background: #ffc5d1;
+    color: #333;
+    padding: 20px 15px 65px 15px !important;
+    padding-bottom: 60px !important;
+    box-sizing: border-box;
+    margin: 0 auto;
+    /* Mula-mula tersorok tepat kat tengah sampul */
+    transform: translate(-50%, -50%) scale(0.9);
+    transition: transform 1s ease, width 0.8s ease, height 0.8s ease, opacity 0.5s ease;
+    z-index: 3; /* Kertas di hadapan sampul */
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 8px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* STEP 1: Kertas muncul */
+.paper.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* STEP 2: Kertas terbit geluncur naik sikit dari dalam sampul */
+.paper.pull-out {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1); /* Naik sikit ke atas sampul */
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* STEP 3: Kertas kembang besar mendatar tepat kat tengah skrin */
+.paper.expand {
+    width: 88%;
+    max-width: 500px;
+    height: auto;
+    max-height: 320px;
+    transform: translate(-50%, -50%) scale(1); /* Lock center skrin */
+    transition: width 0.8s ease, height 0.8s ease, transform 0.8s ease;
+    background: #ffc5d1;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.paper-title {
+    font-size: 50px;
+    font-family: "Times New Roman", serif;
+    font-style: italic;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+/* Jaga saiz tajuk/teks dalam kertas */
+.paper h2, .paper-title {
+  font-size: 1.2rem;     /* Guna rem/em, elak guna font size gilak besar */
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.paper p, #message {
+  font-size: 0.95rem !important;    /* Saiz teks surat yang pas dekat fon */
+  line-height: 1.5 !important;      /* Jarak antara baris teks */
+  text-align: center;
+}
+#message {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* BUTANG NEXT/PREVIOUS */
+.page-button {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 10px;
+    transition: opacity 0.5s ease;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.page-button.show {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+/* Override saiz butang raksasa khas untuk Previous & Next sahaja */
+.page-button button {
+    padding: 6px 12px !important;  /* Kecilkan padding dalam butang */
+    font-size: 13px !important;    /* Kecilkan saiz font butang */
+    border-radius: 8px !important; /* Lakukan bucu butang kemas */
+    border: 1.5px solid #333 !important;      /* Border nipis */
+    background: #ffffff !important;
+    color: #333;
+    cursor: pointer;
+    flex: 1;                       /* Bagi kedua-dua butang saiz seimbang */
+    max-width: 110px;              /* Hadkan lebar butang supaya tak terbabas */
+    white-space: nowrap;            /* Elak teks butang patah dua baris */
+}
+/* KHAS UNTUK SKRIN FON KECIL (Supaya tak terbabas lagi) */
+@media screen and (max-width: 600px) {
+    .paper.expand {
+        width: 90% !important;
+        padding: 15px 10px !important;
+    }
+    
+    .paper-title {
+        font-size: 1.5rem !important; /* Kecilkan sikit tajuk kat fon */
+    }
+    
+    #message {
+        font-size: 16px !important;  /* Kecilkan sikit saiz mesej supaya selesa dibaca */
+        line-height: 1.5 !important;
+    }
+}
+/* BUTANG JAWAPAN CONFESS */
+.answer-button {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    gap: 20px;
+    width: 90%;
+    justify-content: center;
+    z-index: 15;
+}
+
+.answer-button.show {
+    display: flex;
+}
+
+.answer-button button {
+    padding: 10px 25px !important;
+    border: none;
+    border-radius: 20px !important;
+    cursor: pointer;
+    font-size: 14px !important;
+    transition: 0.3s;
+    background: #ffffff !important;
+    color: #333 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    max-width: 110px;
+}
+
+.answer-button button:hover {
+    transform: scale(1.08);
+}
+
+.answer-button.hide {
+    opacity: 0;
+    transform: translateX(-50%) scale(.7);
+    transition: .6s;
+    pointer-events: none;
+}
+#answerButtons.show {
+    display: flex !important;
+}
+
+/* PENGAKHIRAN JAWAPAN (ENDING SCREEN) */
+.ending-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    text-align: center;
+    opacity: 0;
+    z-index: 10;
+    width: 80%;
+    transition: 1s;
+    font-size: 30px;
+    color: #ff4f8b;
+    font-family: "Times New Roman", serif;
+}
+
+.ending-message.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.ending-message h1 {
+    font-size: 100px;
+    margin: 0;
+}
+
+.ending-message h2 {
+    font-size: 35px;
+    font-family: "Times New Roman", serif;
+    margin: 20px 0;
+}
+
+.ending-message p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.ending-message.no h1 {
+    animation: sadBounce 1s infinite;
+}
+
+@keyframes sadBounce {
+    50% { transform: translateY(-10px); }
+}
+
+.paper.love {
+    box-shadow: 0 0 50px rgba(255,120,180,.6);
+    transition: 1s;
+}
+
+body.love {
+    transition: 2s;
+    background: linear-gradient(135deg,#ffd1e3,#fff0f7);
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    animation: heartFly linear forwards;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes heartFly {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+.paper.fade-out {
+    animation: paperFade 1.5s forwards;
+}
+
+@keyframes paperFade {
+    from { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+    to { opacity: 0; transform: translate(-50%,-50%) scale(.9); }
+}
+
+.paper.finish {
+    animation: finishLetter 2s forwards;
+}
+
+@keyframes finishLetter {
+    0% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%,-250%) scale(.8) rotate(-6deg); }
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    animation: fall linear forwards;
+}
+
+/* BUNGA API HATI (FIREWORK EFFECT) */
+.fire-heart {
+    position: fixed;
+    font-size: 25px;
+    animation: explodeHeart 1.5s forwards;
+}
+
+@keyframes explodeHeart {
+    from { transform: translate(0,0) scale(1); opacity: 1; }
+    to { transform: translate(var(--x),var(--y)) scale(0); opacity: 0; }
+}
+
+/* =========================================
+   ANIMASI ANIMASI POKOK SAKURA HIDUP (BARU)
+   ========================================= */
+/* CONTAINER UTAMA POKOK */
+.sakura-tree {
+    position: fixed;
+    right: 10%;
+    bottom: 0;
+    width: 320px;
+    height: 380px;
+    z-index: 1;
+    display: none; 
+}
+
+.sakura-tree.show {
+    display: block;
+}
+/* =========================================
+   BATANG & DAHAN POKOK (TRUNK & BRANCHES)
+   ========================================= */
+
+/* BATANG UTAMA */
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 20px;
+    height: 220px;
+    background: #4a2e1b; /* Warna coklat kayu */
+    border-radius: 10px 10px 0 0;
+    transform-origin: bottom center;
+    transform: scaleY(0);
+    z-index: 1; /* Duduk dekat belakang awan bunga */
+}
+
+.sakura-tree.show .trunk {
+    animation: growTrunk 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes growTrunk {
+    to { transform: scaleY(1); }
+}
+
+/* DAHAN-DAHAN */
+.branch {
+    position: absolute;
+    background: #4a2e1b;
+    border-radius: 5px;
+    transform-origin: bottom center;
+    transform: scale(0);
+}
+
+.branch-left {
+    width: 10px;
+    height: 100px;
+    bottom: 110px;
+    left: -40px;
+    --rot: -45deg;
+}
+
+.branch-right {
+    width: 10px;
+    height: 110px;
+    bottom: 120px;
+    left: 50px;
+    --rot: 45deg;
+}
+
+.branch-top {
+    width: 8px;
+    height: 80px;
+    bottom: 160px;
+    left: 6px;
+    --rot: 10deg;
+}
+
+.sakura-tree.show .branch {
+    animation: growBranch 1.5s 1.5s ease-out forwards; 
+}
+
+@keyframes growBranch {
+    to { transform: scale(1) rotate(var(--rot)); }
+}
+/* KAWASAN RIMBUN BUNGA (CROWN) */
+.blossom-crown {
+    position: absolute;
+    top: 20px;
+    left: -20px;
+    width: 360px;
+    height: 250px;
+    pointer-events: none;
+}
+
+/* AWAN BUNGA TEBAL (CLOUDS) */
+.cloud {
+    position: absolute;
+    background: radial-gradient(circle, #ffb6c1 20%, #ff85b3 60%, #e91e63 100%);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    /* Efek bayang bunga bertindih supaya nampak berketul-ketul lebat */
+    box-shadow: 
+        15px 10px 25px rgba(255, 105, 180, 0.6),
+        -15px -10px 20px rgba(255, 182, 193, 0.8),
+        0 0 30px #ff85b3;
+}
+
+/* Susunan saiz & posisi awan bunga supaya jadi bulat rimbun macam gambar */
+.cloud-main { width: 180px; height: 140px; top: 50px; left: 80px; }
+.cloud-left { width: 140px; height: 120px; top: 70px; left: 10px; }
+.cloud-right { width: 150px; height: 120px; top: 80px; left: 200px; }
+.cloud-top { width: 160px; height: 130px; top: 10px; left: 90px; }
+.cloud-sub1 { width: 100px; height: 90px; top: 120px; left: 40px; }
+.cloud-sub2 { width: 110px; height: 90px; top: 130px; left: 220px; }
+
+/* Animasi Kembang Awan Bunga (Selepas dahan tumbuh) */
+.sakura-tree.show .cloud {
+    animation: bloomCloud 1.8s 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bloomCloud {
+    to {
+        opacity: 0.92;
+        transform: scale(1);
+    }
+}
+
+/* DAUN/BUNGA 🌸 DI HALUAN LUAR */
+.tree-leaf {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+    z-index: 2;
+}
+
+.leaf1 { top: 30px; left: 40px; }
+.leaf2 { top: 20px; right: 50px; }
+.leaf3 { top: 120px; left: 10px; }
+.leaf4 { top: 130px; right: 20px; }
+.leaf5 { top: 5px; left: 150px; }
+
+.sakura-tree.show .tree-leaf {
+    animation: 
+        bloomLeaf 1.2s 3s ease-out forwards,
+        leafFall 4s 5.5s cubic-bezier(0.4, 0, 1, 1) infinite;
+}
+
+@keyframes bloomLeaf {
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Delay gugur bunga dari awan */
+.sakura-tree.show .leaf1 { animation-delay: 3s, 5.5s; }
+.sakura-tree.show .leaf2 { animation-delay: 3s, 6.8s; }
+.sakura-tree.show .leaf3 { animation-delay: 3s, 8.0s; }
+.sakura-tree.show .leaf4 { animation-delay: 3s, 6.2s; }
+.sakura-tree.show .leaf5 { animation-delay: 3s, 7.5s; }
+
+.hide-text {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+#answerButtons.show {
+    display: flex !important;
+}
