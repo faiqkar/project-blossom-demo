@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift For You</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="moon"></div>
+
+    <div class="intro">
+        <h1>You must be wondering, why yo here right?</h1>
+        <p>🤔</p>
+        <!-- Teks diubah mengikut blueprint baru awak -->
+        <h2 id="giftWelcome"></h2>
+        <p>but first you must open the box</p>
+
+        <div class="gift-box" id="giftBox" onclick="tapGift()">
+            <div class="light"></div>
+            <div class="lid">
+                <div class="ribbon-horizontal"></div>
+                <div class="ribbon-vertical"></div>
+                <div class="bow"></div>
+            </div>
+            <div class="box">
+                <div class="ribbon-body"></div>
+            </div>
+        </div>  
+        <p id="tapText">Tap the gift 🎁</p>
+    </div>
+
+    <div class="letter-pop" id="letterpop">
+        <!-- Teks amaran santai sebelum buka surat -->
+        
+        <div class="envelope" id="envelopeBox" onclick="openLetter()">
+            
+            <p id="giftWelcome" class="hint-text">
+           "I hope you like it...😁"
+            </p>
+            
+            <div class="flap"></div>
+        </div>
+        
+        <div class="paper">
+            <h2 id="paperTitle" class="paper-title"></h2>
+            <p id="message"></p>
+            
+            <div class="page-button">
+                <button id="prevBtn" onclick="previousPage()">← Previous</button>
+                <button id="nextBtn" onclick="nextPage()">Next →</button>
+            </div>
+
+            <div class="answer-button" id="answerButtons">
+                <button onclick="answerYes()">❤️ YESS</button>
+                <button onclick="answerNo()">😊 NO</button>       
+            </div>
+        </div>
+    </div>
+
+    <div id="endingMessage" class="ending-message"></div>
+
+    <div class="sakura-tree" id="sakuraTree">
+
+        <!-- Batang kayu utama -->
+        <div class="trunk">
+            <div class="branch branch-left"></div>
+            <div class="branch branch-right"></div>
+            <div class="branch branch-top"></div>
+        </div>
+        
+        <!-- KELOMPOK AWAN BUNGA TEBAL (CLUSTERS) -->
+        <div class="blossom-crown">
+            <div class="cloud cloud-main"></div>
+            <div class="cloud cloud-left"></div>
+            <div class="cloud cloud-right"></div>
+            <div class="cloud cloud-top"></div>
+            <div class="cloud cloud-sub1"></div>
+            <div class="cloud cloud-sub2"></div>
+        </div>
+
+            <!-- Bunga-bunga 🌸 di bahagian luar supaya nampak natural -->
+            <div class="tree-leaf leaf1">🌸</div>
+            <div class="tree-leaf leaf2">🌸</div>
+            <div class="tree-leaf leaf3">🌸</div>
+            <div class="tree-leaf leaf4">🌸</div>
+            <div class="tree-leaf leaf5">🌸</div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            let name = localStorage.getItem('playerName');
+            let welcomeText = document.getElementById("giftWelcome")
+
+            if (welcomeText){
+                if (name && name.trim() !==''){
+                    welcomeText.innerHTML = "I hope you like it," + name + "😁";
+                } else {
+                    welcomeText.innerHTML = "I hope you like it...😁"
+                }
+            }
+        };
+    </script>
+</body>
+</html>
